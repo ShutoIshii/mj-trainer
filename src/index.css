@@ -1,0 +1,201 @@
+:root {
+  --accent: #18a20f;    /* ← ここだけ変えれば全体の緑が変わる */
+  --bg: #0b0b0b;
+  --panel: #101010;
+  --panel2: #0f0f0f;
+  --text: #eaeaea;
+  --muted: #a0a0a0;
+  --border: rgba(24, 162, 15, 0.35);
+  --border-strong: rgba(24, 162, 15, 0.8);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page { padding: 16px; max-width: 980px; margin: 0 auto; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+.right { display: flex; flex-direction: column; gap: 10px; min-width: 320px; }
+
+.control {
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 1px solid var(--border);
+}
+
+.label { font-size: 12px; color: var(--muted); display: inline-block; margin-bottom: 6px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; color: var(--accent); }
+.small { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+.range { width: 100%; accent-color: var(--accent); }
+
+.btnRow { display: flex; gap: 8px; }
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(24, 162, 15, 0.08);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover { border-color: var(--border-strong); }
+.btn.primary {
+  background: rgba(24, 162, 15, 0.16);
+  border-color: var(--border-strong);
+}
+
+.panel {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 1px solid var(--border);
+}
+
+.panelTitle {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* --- Tiles --- */
+.tileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* 隙間なし */
+.tileRow.tight { gap: 0; }
+
+.tileBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.tileImg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  border-radius: 12px; /* 牌画像の縁を丸める */
+  image-rendering: pixelated;
+}
+
+/* クリックした候補は明るい。未選択は暗い。 */
+.tileBtn.dim .tileImg {
+  opacity: 0.22;
+  filter: grayscale(0.15) brightness(0.9);
+}
+
+/* 正解表示（不正解時） */
+.tileBtn.highlight .tileImg {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* 無効な牌はクリックできないように見せる */
+.disabledWrap { pointer-events: none; }
+
+.infoLine {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(24, 162, 15, 0.08);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.ng {
+  background: rgba(255, 80, 80, 0.08);
+  border-color: rgba(255, 80, 80, 0.35);
+  color: rgba(255, 120, 120, 1);
+}
+
+.reveal {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(24, 162, 15, 0.06);
+  font-size: 13px;
+}
+.reveal .hint { margin-left: 10px; color: var(--muted); font-size: 12px; }
+
+/* 青フォーカス枠が残るのを潰す */
+.tileBtn:focus,
+.tileBtn:focus-visible,
+.btn:focus,
+.btn:focus-visible {
+  outline: none;
+}
+
+/* 回答パネル上に正解演出を重ねる */
+.answerPanel { position: relative; overflow: hidden; }
+
+/* 薄い青の大きい丸○（回答パネルの縦幅より少し大きい） */
+.correctPulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 120%;          /* パネル縦より少し大きく */
+  aspect-ratio: 1 / 1;   /* 真円 */
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+
+  /* “薄い青色の丸○” */
+  border: 6px solid rgba(120, 190, 255, 0.35);
+  background: rgba(120, 190, 255, 0.06);
+
+  pointer-events: none;
+  z-index: 1;
+
+  animation: pulseOut 520ms ease-out forwards;
+}
+
+/* タイルは上に表示 */
+.answerPanel .tileRow { position: relative; z-index: 2; }
+.answerPanel .panelTitle,
+.answerPanel .infoLine,
+.answerPanel .reveal { position: relative; z-index: 2; }
+
+@keyframes pulseOut {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08); }
+}
