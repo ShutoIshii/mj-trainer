@@ -5,7 +5,8 @@ const PINZU = [1,2,3,4,5,6,7,8,9]
 const tileCode = (n) => `${n}p`
 
 function Tile({ n, dim = false, highlight = false, onClick }) {
-  const src = `/tiles/${tileCode(n)}.png`
+  const src = `${import.meta.env.BASE_URL}tiles/${tileCode(n)}.png`
+
   return (
     <button
       type="button"
