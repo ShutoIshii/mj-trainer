@@ -68,7 +68,7 @@ body {
 
 .panel {
   margin-top: 12px;
-  padding: 12px;
+  padding: 4px;
   border-radius: 14px;
   background: linear-gradient(180deg, var(--panel), var(--panel2));
   border: 1px solid var(--border);
@@ -106,6 +106,24 @@ body {
   display: block;
   border-radius: 12px; /* 牌画像の縁を丸める */
   image-rendering: pixelated;
+}
+
+/* 問題領域だけスマホ幅で縮むようにする */
+.handRow {
+  flex-wrap: nowrap;   /* 折り返さない */
+  overflow: hidden;
+}
+
+.handTile .tileImg {
+  width: clamp(20px, 6.8vw, 64px);
+  height: clamp(20px, 6.8vw, 64px);
+  border-radius: clamp(4px, 1.2vw, 12px);
+}
+
+/* 回答欄は固定のまま */
+.answerTile .tileImg {
+  width: 64px;
+  height: 64px;
 }
 
 /* クリックした候補は明るい。未選択は暗い。 */
