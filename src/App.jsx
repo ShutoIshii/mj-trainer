@@ -4,7 +4,7 @@ const TILE_SIZE = 64
 const PINZU = [1,2,3,4,5,6,7,8,9]
 const tileCode = (n) => `${n}p`
 
-function Tile({ n, dim = false, highlight = false, onClick }) {
+function Tile({ n, dim = false, highlight = false, onClick, className = '', size = TILE_SIZE }) {
   const src = `${import.meta.env.BASE_URL}tiles/${tileCode(n)}.png`
 
   return (
@@ -15,6 +15,7 @@ function Tile({ n, dim = false, highlight = false, onClick }) {
         'tileBtn',
         dim ? 'dim' : '',
         highlight ? 'highlight' : '',
+        className,
       ].join(' ')}
       aria-label={`${n}p`}
     >
@@ -22,8 +23,8 @@ function Tile({ n, dim = false, highlight = false, onClick }) {
         className="tileImg"
         src={src}
         alt={`${n}p`}
-        width={TILE_SIZE}
-        height={TILE_SIZE}
+        width={size}
+        height={size}
         draggable={false}
       />
     </button>
@@ -347,9 +348,11 @@ const [multiWaitOnly, setMultiWaitOnly] = useState(true)       // ← 待ち3種
 
       <section className="panel">
         <div className="panelTitle">問題</div>
-        <div className="tileRow tight">
-          {hand.map((n, i) => <Tile key={i} n={n} />)}
-        </div>
+          <div className="tileRow tight handRow">
+            {hand.map((n, i) => (
+              <Tile key={i} n={n} className="handTile" />
+            ))}
+          </div>
       </section>
 
       <section className="panel answerPanel">
